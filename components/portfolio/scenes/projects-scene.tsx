@@ -41,6 +41,8 @@ const DEFAULT_SLUG_IMAGES: Record<string, string> = {
   "to-do-list": "/todolist.png",
 };
 
+const STUDY_PROJECT_SLUGS = new Set(["pokedex", "gta-zombie-3d"]);
+
 export function ProjectsScene({ projects = [] }: ProjectsSceneProps) {
   const [filter, setFilter] = useState<string>("ALL");
   const ref = React.useRef(null);
@@ -60,6 +62,13 @@ export function ProjectsScene({ projects = [] }: ProjectsSceneProps) {
     if (filter === "GAMES") return type === "GAMES" || type === "OTHER" || type === "3D" || type === "GAME";
     return type === filter;
   });
+
+  const featuredShowcase = filteredProjects.filter(
+    (p) => !STUDY_PROJECT_SLUGS.has(p.slug)
+  );
+  const studyProjects = filteredProjects.filter((p) =>
+    STUDY_PROJECT_SLUGS.has(p.slug)
+  );
 
   return (
     <section 
@@ -108,7 +117,7 @@ export function ProjectsScene({ projects = [] }: ProjectsSceneProps) {
 
         {/* ── Projects Grid as Scenic Portals / Framed Viewports ── */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-          {filteredProjects.map((project, index) => {
+          {featuredShowcase.map((project, index) => {
             const imageSrc =
               project.thumbnail_url ||
               project.cover_image_url ||
@@ -242,6 +251,120 @@ export function ProjectsScene({ projects = [] }: ProjectsSceneProps) {
             );
           })}
         </div>
+
+        {/* ── Studies & Other Projects (Separated from main showcase) ── */}
+        {studyProjects.length > 0 && (
+          <div className="pt-8 border-t border-[#F59879]/15 space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <p className="font-mono text-[11px] text-[#F59879]/80 uppercase tracking-widest font-semibold">
+                  Estudos & Outros
+                </p>
+                <p className="text-xs text-[#F9E6C1]/65 mt-0.5">
+                  Projetos acadêmicos e experimentos de aprendizado mantidos para registro de evolução.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {studyProjects.map((project) => {
+                const imageSrc =
+                  project.thumbnail_url ||
+                  project.cover_image_url ||
+                  DEFAULT_SLUG_IMAGES[project.slug];
+
+                const stack = project.tech_stack
+                  ? Array.isArray(project.tech_stack)
+                    ? project.tech_stack
+                    : String(project.tech_stack).split(",").map((s: string) => s.trim())
+                  : [];
+
+                return (
+                  <article
+                    key={project.id || project.slug}
+                    className="group flex flex-col sm:flex-row items-stretch rounded-2xl bg-[#22051F]/65 border border-[#F59879]/20 hover:border-[#F59879]/50 overflow-hidden transition-colors"
+                  >
+                    <div className="relative w-full sm:w-36 h-32 sm:h-auto shrink-0 bg-[#32072C]">
+                      {imageSrc ? (
+                        <Image
+                          src={imageSrc}
+                          alt={project.title}
+                          fill
+                          className="object-cover object-top opacity-90 group-hover:opacity-100 transition-opacity"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center">
+                          <FolderGit2 className="w-7 h-7 text-[#F59879]/50" />
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="p-4 flex-1 flex flex-col justify-between gap-2">
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <h3 className="font-display font-semibold text-base text-white group-hover:text-[#F9E6C1] transition-colors">
+                            {project.title}
+                          </h3>
+                          <span className="font-mono text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#4A1739]/70 text-[#F9E6C1]/70">
+                            Estudo
+                          </span>
+                        </div>
+                        <p className="text-xs text-[#F9E6C1]/70 line-clamp-2 mt-1">
+                          {project.short_description}
+                        </p>
+                      </div>
+
+                      <div className="flex items-center justify-between gap-2 pt-1">
+                        <div className="flex flex-wrap gap-1">
+                          {stack.slice(0, 3).map((tech: string) => (
+                            <span
+                              key={tech}
+                              className="font-mono text-[9px] px-2 py-0.5 rounded bg-[#1C031A] text-[#F9E6C1]/75 border border-[#F59879]/15"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          {project.repository_url && (
+                            <a
+                              href={project.repository_url}
+                              target="_blank"
+                              rel="noreferrer"
+                              aria-label={`Repositório do ${project.title}`}
+                              className="p-1.5 rounded-lg bg-[#1C031A] hover:bg-[#4A1739] text-[#F9E6C1]/80 border border-[#F59879]/15 transition-colors"
+                            >
+                              <Github className="w-3 h-3" />
+                            </a>
+                          )}
+                          {project.live_url && (
+                            <a
+                              href={project.live_url}
+                              target="_blank"
+                              rel="noreferrer"
+                              aria-label={`Acessar demo de ${project.title}`}
+                              className="p-1.5 rounded-lg bg-[#1C031A] hover:bg-[#4A1739] text-[#F9E6C1]/80 border border-[#F59879]/15 transition-colors"
+                            >
+                              <ExternalLink className="w-3 h-3" />
+                            </a>
+                          )}
+                          <Link
+                            href={`/projects/${project.slug}`}
+                            aria-label={`Ver detalhes de ${project.title}`}
+                            className="p-1.5 rounded-lg bg-[#1C031A] hover:bg-[#4A1739] text-[#F59879] border border-[#F59879]/20 transition-colors"
+                          >
+                            <ArrowUpRight className="w-3 h-3" />
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
       </div>
     </section>

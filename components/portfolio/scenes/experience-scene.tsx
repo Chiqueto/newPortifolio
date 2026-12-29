@@ -15,18 +15,34 @@ const DEFAULT_COMPANY_LOGOS: Record<string, string> = {
   "ACEDATA": "/Acedata.png",
 };
 
+const MONTH_NAMES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+
+function parseDateParts(dateStr?: string | null) {
+  if (!dateStr) return null;
+  const [year, month] = dateStr.split("-").map(Number);
+  if (!year) return null;
+  return { year, month: month || 1 };
+}
+
+function formatMonthYear(dateStr?: string | null) {
+  const parts = parseDateParts(dateStr);
+  if (!parts) return "";
+  const m = MONTH_NAMES[Math.max(0, Math.min(11, parts.month - 1))];
+  return `${m}/${parts.year}`;
+}
+
 export function ExperienceScene({ experiences = [] }: ExperienceSceneProps) {
   const ref = React.useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   const formatDatePeriod = (exp: any) => {
-    if (exp.current) return "2026 — PRESENTE · ATUAL";
-    if (exp.start_date && exp.end_date) {
-      const start = new Date(exp.start_date).getFullYear();
-      const end = new Date(exp.end_date).getFullYear();
-      return `${start} — ${end}`;
+    const startLabel = formatMonthYear(exp.start_date);
+    if (exp.current) {
+      return startLabel ? `${startLabel} — presente · atual` : "presente · atual";
     }
-    return "";
+    const endLabel = formatMonthYear(exp.end_date);
+    if (startLabel && endLabel) return `${startLabel} — ${endLabel}`;
+    return startLabel || endLabel || "";
   };
 
   // Group experiences by company name to create career evolution tracks
@@ -46,12 +62,13 @@ export function ExperienceScene({ experiences = [] }: ExperienceSceneProps) {
 
     experiences.forEach((exp) => {
       const key = exp.company?.trim() || "Empresa";
-      const start = exp.start_date ? new Date(exp.start_date).getFullYear() : 2024;
+      const start = parseDateParts(exp.start_date)?.year || 2024;
       const isCurr = Boolean(exp.current);
+      const endYearNum = parseDateParts(exp.end_date)?.year;
       const end = isCurr
         ? "PRESENTE"
-        : exp.end_date
-        ? String(new Date(exp.end_date).getFullYear())
+        : endYearNum
+        ? String(endYearNum)
         : "PRESENTE";
 
       if (!groups[key]) {
@@ -81,9 +98,8 @@ export function ExperienceScene({ experiences = [] }: ExperienceSceneProps) {
       groups[key].roles.sort((a, b) => {
         if (a.current && !b.current) return -1;
         if (!a.current && b.current) return 1;
-        const dateA = a.start_date ? new Date(a.start_date).getTime() : 0;
-        const dateB = b.start_date ? new Date(b.start_date).getTime() : 0;
-        return dateB - dateA;
+        const dateA = a.start_date ? a.start_date.localeCompare(b.start_date || "") : -1;
+        return -dateA;
       });
     });
 
@@ -230,7 +246,7 @@ export function ExperienceScene({ experiences = [] }: ExperienceSceneProps) {
                                   ) : rIdx > 0 ? (
                                     <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-[#4A1739]/60 text-[#F9E6C1]/80 border border-[#F59879]/20 flex items-center gap-1">
                                       <TrendingUp className="w-3 h-3 text-[#F59879]" />
-                                      Início da Trajetória
+                                      Etapa Anterior
                                     </span>
                                   ) : null}
                                 </div>

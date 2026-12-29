@@ -10,9 +10,52 @@ interface AboutSceneProps {
   education?: any[];
 }
 
+const MONTH_NAMES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+
+function formatEduPeriod(edu: any) {
+  const parseYM = (dateStr?: string | null) => {
+    if (!dateStr) return null;
+    const [y, m] = dateStr.split("-").map(Number);
+    if (!y) return null;
+    return { year: y, month: m || 1 };
+  };
+
+  const start = parseYM(edu.start_date);
+  const end = parseYM(edu.end_date);
+  const startLabel = start ? String(start.year) : "";
+
+  if (!end) {
+    return startLabel ? `${startLabel} — em andamento` : "Em andamento";
+  }
+
+  const now = new Date();
+  const endIsFuture =
+    edu.current ||
+    end.year > now.getFullYear() ||
+    (end.year === now.getFullYear() && end.month >= now.getMonth() + 1);
+
+  if (endIsFuture) {
+    const monthLabel = MONTH_NAMES[Math.max(0, Math.min(11, end.month - 1))];
+    return `${startLabel} — ${monthLabel}/${end.year} (previsão)`;
+  }
+
+  return `${startLabel} — ${end.year} · concluído`;
+}
+
 export function AboutScene({ profile, education = [] }: AboutSceneProps) {
   const ref = React.useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  const sortedEducation = React.useMemo(
+    () =>
+      [...education].sort((a, b) => {
+        const orderA = typeof a.sort_order === "number" ? a.sort_order : 99;
+        const orderB = typeof b.sort_order === "number" ? b.sort_order : 99;
+        if (orderA !== orderB) return orderA - orderB;
+        return String(b.end_date || "").localeCompare(String(a.end_date || ""));
+      }),
+    [education]
+  );
 
   const bioParagraphs = profile?.bio
     ? profile.bio.split("\n\n").filter(Boolean)
@@ -87,18 +130,22 @@ export function AboutScene({ profile, education = [] }: AboutSceneProps) {
                 <p className="font-mono text-[11px] text-[#F9E6C1]/60 uppercase tracking-widest font-semibold text-center mb-3">
                   Formação Acadêmica
                 </p>
-                {education.slice(0, 3).map((edu) => (
+                {sortedEducation.slice(0, 3).map((edu) => (
                   <div 
                     key={edu.id} 
                     className="p-2.5 rounded-xl bg-[#22051F]/60 border border-[#F59879]/20 flex items-start gap-2.5"
                   >
                     <GraduationCap className="w-4 h-4 text-[#F59879] shrink-0 mt-0.5" />
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1">
                       <p className="text-xs font-semibold text-white truncate">
                         {edu.course}
                       </p>
                       <p className="text-[11px] text-[#F9E6C1]/70">
-                        {edu.institution} · {edu.degree}
+                        {edu.institution}
+                        {edu.degree ? ` · ${edu.degree}` : ""}
+                      </p>
+                      <p className="text-[10px] font-mono text-[#F59879]/90 mt-0.5">
+                        {formatEduPeriod(edu)}
                       </p>
                     </div>
                   </div>
@@ -136,8 +183,7 @@ export function AboutScene({ profile, education = [] }: AboutSceneProps) {
                   ))
                 ) : (
                   <p>
-                    Sou desenvolvedor de software focado em sistemas corporativos de alta demanda,
-                    desenvolvimento web com React e Next.js, mobile com React Native e backend robusto com Java e Spring Boot.
+                    Auxiliar de Desenvolvimento de Sistemas Jr. na Usina Alta Mogiana e graduando em Engenharia de Software pela UNIFACEF (dez/2026), construindo sistemas em produção, APIs REST em Java (Spring Boot) e Node.js (TypeScript), interfaces com React, Next.js e Angular, e produtos SaaS ponta a ponta.
                   </p>
                 )}
               </div>
@@ -147,20 +193,20 @@ export function AboutScene({ profile, education = [] }: AboutSceneProps) {
                 <div className="p-4 rounded-2xl bg-[#22051F]/70 border border-[#F59879]/30">
                   <div className="flex items-center gap-2 text-[#F59879] font-semibold text-xs font-mono mb-1">
                     <Briefcase className="w-3.5 h-3.5" />
-                    <span>Sistemas Corporativos</span>
+                    <span>Sistemas em Produção</span>
                   </div>
                   <p className="text-xs text-[#F9E6C1]/80">
-                    Experiência prática na Usina Alta Mogiana com regras de negócio críticas em Delphi e banco de dados Oracle.
+                    Auxiliar de Desenvolvimento de Sistemas Jr. na Usina Alta Mogiana (desde jan/2026), atuando com Oracle PL/SQL, Angular corporativo e regras de negócio críticas.
                   </p>
                 </div>
 
                 <div className="p-4 rounded-2xl bg-[#22051F]/70 border border-[#F59879]/30">
                   <div className="flex items-center gap-2 text-[#F59879] font-semibold text-xs font-mono mb-1">
                     <Award className="w-3.5 h-3.5" />
-                    <span>Engenharia & Produtos</span>
+                    <span>Engenharia & Produtos SaaS</span>
                   </div>
                   <p className="text-xs text-[#F9E6C1]/80">
-                    Graduando em Engenharia de Software pela UNIFACEF, integrando IA, pagamentos, geolocalização e Wear OS.
+                    Graduando em Engenharia de Software pela UNIFACEF (dez/2026), desenvolvendo APIs REST em Java e Node.js, web apps modernos e mobile.
                   </p>
                 </div>
               </div>

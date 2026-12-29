@@ -78,10 +78,10 @@ async function run() {
       techs: ["Java", "Spring Boot", "Next.js", "Typescript", "TailwindCSS", "PostgreSQL", "Docker", "Cloudflare R2", "Asaas"]
     },
     {
-      title: "Trainvy (FIT.AI)",
+      title: "Trainvy",
       slug: "trainvy",
-      short_description: "Plataforma de inteligência artificial para prescrição, periodização e validação de treinos físicos com arquitetura RAG e modelos estruturados.",
-      description: "O Trainvy é uma solução completa de ponta a ponta voltada para profissionais de educação física e praticantes avançados. O sistema integra inteligência artificial utilizando Retrieval-Augmented Generation (RAG) sobre literatura científica e diretrizes cinesiológicas em PDF para gerar e estruturar prescrições de treinos altamente individualizadas. Desenvolvido com frontend e APIs em Next.js / TypeScript, camada de dados reativa no Supabase com lógica em PLpgSQL e deploy contínuo na Vercel.",
+      short_description: "Plataforma completa de gestão de treinos com organização de fichas, registro de séries e cargas, acompanhamento de evolução e visualização 3D de exercícios.",
+      description: "O Trainvy é uma solução completa de gestão de treinos voltada para praticantes de musculação e profissionais de educação física. A plataforma permite montar e organizar fichas de treino, registrar séries, cargas e repetições, acompanhar a evolução de desempenho e explorar exercícios em visualização 3D interativa com foco nos grupos musculares trabalhados. Desenvolvido com frontend e APIs em Next.js / TypeScript, TailwindCSS, banco de dados PostgreSQL com lógica em PLpgSQL e deploy contínuo na Vercel.",
       status: "PRODUCTION",
       project_type: "WEB",
       featured: true,

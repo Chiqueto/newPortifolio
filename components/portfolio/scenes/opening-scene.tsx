@@ -84,7 +84,7 @@ export function OpeningScene({ profile }: OpeningSceneProps) {
                 Backend · Web · Mobile
               </p>
               <p className="text-[11px] sm:text-xs text-[#FFF]/80 tracking-wider font-mono text-center">
-                Java / Spring Boot · React / Next.js · React Native · Delphi / Oracle
+                Java / Spring Boot · Node.js / TypeScript · React / Next.js · React Native
               </p>
             </motion.div>
 

@@ -30,9 +30,9 @@ function formatEduPeriod(edu: any) {
 
   const now = new Date();
   const endIsFuture =
-    edu.current ||
+    Boolean(edu.current) ||
     end.year > now.getFullYear() ||
-    (end.year === now.getFullYear() && end.month >= now.getMonth() + 1);
+    (end.year === now.getFullYear() && end.month > now.getMonth() + 1);
 
   if (endIsFuture) {
     const monthLabel = MONTH_NAMES[Math.max(0, Math.min(11, end.month - 1))];
@@ -183,7 +183,7 @@ export function AboutScene({ profile, education = [] }: AboutSceneProps) {
                   ))
                 ) : (
                   <p>
-                    Auxiliar de Desenvolvimento de Sistemas Jr. na Usina Alta Mogiana e graduando em Engenharia de Software pela UNIFACEF (dez/2026), construindo sistemas em produção, APIs REST em Java (Spring Boot) e Node.js (TypeScript), interfaces com React, Next.js e Angular, e produtos SaaS ponta a ponta.
+                    Auxiliar de Desenvolvimento de Sistemas Jr. na Usina Alta Mogiana e formado em Engenharia de Software pela UNIFACEF (dez/2026), construindo sistemas em produção, APIs REST em Java (Spring Boot) e Node.js (TypeScript), interfaces com React, Next.js e Angular, e produtos SaaS ponta a ponta.
                   </p>
                 )}
               </div>
@@ -206,7 +206,7 @@ export function AboutScene({ profile, education = [] }: AboutSceneProps) {
                     <span>Engenharia & Produtos SaaS</span>
                   </div>
                   <p className="text-xs text-[#F9E6C1]/80">
-                    Graduando em Engenharia de Software pela UNIFACEF (dez/2026), desenvolvendo APIs REST em Java e Node.js, web apps modernos e mobile.
+                    Formado em Engenharia de Software pela UNIFACEF (dez/2026), desenvolvendo APIs REST em Java e Node.js, web apps modernos e mobile.
                   </p>
                 </div>
               </div>

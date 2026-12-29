@@ -4,7 +4,7 @@ import React from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Landscape } from "../landscape/landscape";
 import { SceneNavigator } from "../navigation/scene-navigator";
-import { ArrowDown, Mountain, Sparkles } from "lucide-react";
+import { ArrowDown, Mountain, Code2 } from "lucide-react";
 
 interface OpeningSceneProps {
   profile?: any;
@@ -56,7 +56,7 @@ export function OpeningScene({ profile }: OpeningSceneProps) {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 0.1 }}
             >
-              <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#F59879]" />
+              <Code2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#F59879]" />
               <span className="tracking-wide">
                 {profile?.name ? profile.name.toUpperCase() : "LUÍS FELIPE MOZER CHIQUETO"}
               </span>

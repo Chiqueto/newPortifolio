@@ -2,7 +2,7 @@ import { getPublicProjectBySlug } from "@/features/public/data";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Github, ExternalLink, Sparkles, FolderGit2 } from "lucide-react";
+import { ArrowLeft, Github, ExternalLink, Layers, FolderGit2 } from "lucide-react";
 
 const DEFAULT_SLUG_IMAGES: Record<string, string> = {
   "marcala": "/marcala.png",
@@ -173,7 +173,7 @@ export default async function ProjectPage(props: {
         {project.content ? (
           <div className="rounded-[28px] sm:rounded-[36px] border border-[#F59879]/30 bg-gradient-to-br from-[#280624] to-[#1C031A] overflow-hidden text-[#F9E6C1] shadow-lg">
             <div className="px-6 py-4 border-b border-[#F59879]/20 bg-[#22051F]/80 flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#F59879]" />
+              <Layers className="w-4 h-4 text-[#F59879]" />
               <p className="font-mono text-xs text-[#F59879] uppercase tracking-widest font-semibold">
                 Detalhamento & Decisões de Engenharia
               </p>

@@ -12,7 +12,7 @@ import {
   Check, 
   ArrowUp,
   MapPin,
-  Sparkles
+  Send
 } from "lucide-react";
 
 interface ContactSceneProps {
@@ -72,7 +72,7 @@ export function ContactScene({ profile }: ContactSceneProps) {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={isInView ? { opacity: 1, scale: 1 } : {}}
             >
-              <Sparkles className="w-3.5 h-3.5" />
+              <Send className="w-3.5 h-3.5" />
               <span>06 · CONTATO & CONEXÃO</span>
             </motion.div>
 

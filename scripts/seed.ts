@@ -25,7 +25,7 @@ const seed = async () => {
   const profile = {
     name: "Luís Felipe Mozer Chiqueto",
     headline: "Full Stack Developer · Web & Mobile",
-    bio: "Graduando em Engenharia de Software pela UNIFACEF (conclusão em dez/2026), com formação técnica em Desenvolvimento de Sistemas pelo SENAI (2025) e ETEC (2022). Atualmente atuo como Auxiliar de Desenvolvimento de Sistemas Jr. na Usina Alta Mogiana (desde jan/2026), após minha etapa como Jovem Aprendiz (2024–2025), trabalhando com sistemas em produção, banco Oracle (PL/SQL) e aplicações corporativas em Angular.\n\nMeu foco é construir aplicações web e mobile completas ponta a ponta — unindo APIs REST em Java (Spring Boot) e Node.js (TypeScript) a interfaces modernas com React e Next.js, além de projetos SaaS em produção como o Marca-lá e plataformas como o Trainvy.",
+    bio: "Formado em Engenharia de Software pela UNIFACEF (dez/2026), com formação técnica em Desenvolvimento de Sistemas pelo SENAI (2025) e ETEC (2022). Atualmente atuo como Auxiliar de Desenvolvimento de Sistemas Jr. na Usina Alta Mogiana (desde jan/2026), após minha etapa como Jovem Aprendiz (2024–2025), trabalhando com sistemas em produção, banco Oracle (PL/SQL) e aplicações corporativas em Angular.\n\nMeu foco é construir aplicações web e mobile completas ponta a ponta — unindo APIs REST em Java (Spring Boot) e Node.js (TypeScript) a interfaces modernas com React e Next.js, além de projetos SaaS em produção como o Marca-lá e plataformas como o Trainvy.",
     email: "lfchiqueto@gmail.com",
     phone: "+55 (16) 99968-6044",
     location: "São Joaquim da Barra, SP",
@@ -43,7 +43,7 @@ const seed = async () => {
 
   // 2. Education
   const educations = [
-    { institution: "UNIFACEF - Franca", course: "Engenharia de Software", degree: "Bacharelado", start_date: "2023-01-01", end_date: "2026-12-31", current: true, sort_order: 1 },
+    { institution: "UNIFACEF - Franca", course: "Engenharia de Software", degree: "Bacharelado", start_date: "2023-01-01", end_date: "2026-12-31", current: false, sort_order: 1 },
     { institution: "SENAI - Franca", course: "Formação Técnica em Desenvolvimento de Sistemas", degree: "Técnico", start_date: "2024-01-01", end_date: "2025-12-31", current: false, sort_order: 2 },
     { institution: "ETEC - Pedro Badran", course: "Formação Técnica em Desenvolvimento de Sistemas", degree: "Técnico", start_date: "2021-01-01", end_date: "2022-12-31", current: false, sort_order: 3 }
   ];

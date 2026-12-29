@@ -8,7 +8,7 @@ import {
   Smartphone, 
   Database, 
   Wrench, 
-  Sparkles,
+  Cloud,
   Cpu
 } from "lucide-react";
 
@@ -106,7 +106,7 @@ export function CapabilitiesScene({ technologies = [] }: CapabilitiesSceneProps)
     {
       title: "Cloud, Pagamentos & Integrações",
       subtitle: "Infraestrutura em nuvem, storage e automações",
-      icon: Sparkles,
+      icon: Cloud,
       items: [
         { name: "Docker" },
         { name: "Cloudflare R2" },

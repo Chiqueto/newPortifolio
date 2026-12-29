@@ -82,21 +82,15 @@ export function OpeningScene({ profile }: OpeningSceneProps) {
             </motion.h1>
 
             <motion.div
-              className="mt-3 sm:mt-5 flex flex-col items-center gap-1.5 px-3"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
+              className="mt-4 sm:mt-5 flex flex-col items-center gap-1 px-4 py-2.5 sm:px-5 sm:py-2.5 rounded-2xl bg-[var(--hero-overlay-bg)] backdrop-blur-md border border-[var(--hero-overlay-border)] shadow-[var(--shadow)] max-w-full"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.35 }}
             >
-              <p
-                className="font-mono text-xs sm:text-sm md:text-base font-semibold text-[var(--hero-subtitle)] tracking-wide text-center"
-                style={{ textShadow: "var(--hero-text-shadow)" }}
-              >
+              <p className="font-mono text-xs sm:text-sm font-bold text-[var(--hero-subtitle)] tracking-wide text-center">
                 Backend · Web · Mobile
               </p>
-              <p
-                className="text-[11px] sm:text-xs text-[var(--hero-meta)] tracking-wider font-mono text-center"
-                style={{ textShadow: "var(--hero-text-shadow)" }}
-              >
+              <p className="text-[11px] sm:text-xs font-medium text-[var(--hero-overlay-text)] tracking-wide font-mono text-center leading-relaxed">
                 Java / Spring Boot · Node.js / TypeScript · React / Next.js · React Native
               </p>
             </motion.div>

@@ -8,6 +8,7 @@ import { ExperienceScene } from "./scenes/experience-scene";
 import { CapabilitiesScene } from "./scenes/capabilities-scene";
 import { ContactScene } from "./scenes/contact-scene";
 import { SceneNavigator, SCENES } from "./navigation/scene-navigator";
+import { ThemeToggle } from "./navigation/theme-toggle";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowUp } from "lucide-react";
 
@@ -39,16 +40,13 @@ export function PortfolioContainer({
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setActiveScene(entry.target.id);
-            if (entry.target.id !== "scene-opening") {
-              setShowFloatingDock(true);
-            } else {
-              setShowFloatingDock(false);
-            }
+            setShowFloatingDock(entry.target.id !== "scene-opening");
           }
         });
       },
       {
-        threshold: 0.3,
+        rootMargin: "-35% 0px -55% 0px",
+        threshold: 0,
       }
     );
 
@@ -65,10 +63,15 @@ export function PortfolioContainer({
   };
 
   return (
-    <div className="relative min-h-screen bg-[#FBF4EB] dark:bg-[#150314] text-[#22051F] dark:text-[#F9E6C1] transition-colors duration-500 overflow-x-hidden">
-      
-      {/* ── Background Subtle Textured Glow ── */}
-      <div className="fixed inset-0 pointer-events-none opacity-40 dark:opacity-20 bg-[radial-gradient(#F59879_1px,transparent_1px)] [background-size:24px_24px]" />
+    <div className="relative min-h-screen bg-[var(--bg)] text-[var(--text)] transition-colors duration-300 overflow-x-hidden">
+      {/* ── Background Subtle Textured Pattern ── */}
+      <div
+        className="fixed inset-0 pointer-events-none [background-size:24px_24px]"
+        style={{
+          backgroundImage:
+            "radial-gradient(var(--dot-pattern) 1px, transparent 1px)",
+        }}
+      />
 
       {/* ── Main Scenes Continuum ── */}
       <main className="relative z-10 w-full flex flex-col space-y-12 sm:space-y-16">
@@ -88,23 +91,26 @@ export function PortfolioContainer({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 30 }}
             transition={{ duration: 0.3 }}
-            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center gap-2 p-1.5 sm:p-2 rounded-2xl bg-[#22051F]/85 backdrop-blur-md border border-[#F59879]/40 shadow-[0_10px_35px_rgba(0,0,0,0.4)] text-[#F9E6C1]"
+            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center gap-2 p-1.5 sm:p-2 rounded-2xl bg-[var(--surface-glass)] backdrop-blur-md border border-[var(--border)] shadow-[var(--shadow-lg)] text-[var(--text)]"
           >
             {/* Active Scene Indicator Pill */}
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#4A1739]/50 border border-[#F59879]/20 font-mono text-xs">
-              <span className="text-[#F59879] font-bold">
+            <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] font-mono text-xs">
+              <span className="text-[var(--accent)] font-bold">
                 {currentSceneMeta.number}
               </span>
-              <span className="text-white/80 uppercase tracking-wider font-semibold">
+              <span className="text-[var(--text)] uppercase tracking-wider font-semibold">
                 {currentSceneMeta.title}
               </span>
             </div>
+
+            {/* Direct Theme Toggle */}
+            <ThemeToggle />
 
             {/* Quick Scroll To Top Button */}
             <button
               onClick={scrollToTop}
               aria-label="Voltar ao início"
-              className="p-2.5 rounded-xl bg-[#4A1739]/50 hover:bg-[#4A1739] border border-[#F59879]/30 text-[#F9E6C1] hover:text-white transition-colors"
+              className="p-2.5 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-hover)] border border-[var(--border)] hover:border-[var(--border-strong)] text-[var(--text)] transition-colors cursor-pointer"
             >
               <ArrowUp size={16} />
             </button>
@@ -117,7 +123,6 @@ export function PortfolioContainer({
           </motion.div>
         )}
       </AnimatePresence>
-
     </div>
   );
 }

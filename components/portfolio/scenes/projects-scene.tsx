@@ -4,15 +4,14 @@ import React, { useState } from "react";
 import { motion, useInView } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
-import { 
-  ArrowUpRight, 
-  Github, 
-  ExternalLink, 
-  Layers, 
-  Smartphone, 
-  Globe, 
+import {
+  ArrowUpRight,
+  Github,
+  ExternalLink,
+  Smartphone,
+  Globe,
   Server,
-  FolderGit2
+  FolderGit2,
 } from "lucide-react";
 
 interface ProjectsSceneProps {
@@ -20,22 +19,22 @@ interface ProjectsSceneProps {
 }
 
 const DEFAULT_SLUG_IMAGES: Record<string, string> = {
-  "marcala": "/marcala.png",
-  "trainvy": "/trainvy.png",
-  "setvision": "/setvision.png",
-  "smartrep": "/smartrep.png",
+  marcala: "/marcala.png",
+  trainvy: "/trainvy.png",
+  setvision: "/setvision.png",
+  smartrep: "/smartrep.png",
   "gym-twin": "/gym-twin.png",
   "digital-twin-biomecanica": "/digital-twin-biomecanica.png",
   "papo-torto": "/papo-torto.png",
   "class-line-backend": "/LOGIN-ADMIN.svg",
   "gestao-de-beneficios": "/gestao-de-beneficios.png",
-  "pokedex": "/capa_pokedex.png",
+  pokedex: "/capa_pokedex.png",
   "gta-zombie-3d": "/gta-zombie.png",
   "plann-er": "/plann.er.png",
   "doutor-agenda": "/doutor_agenda.png",
   "fsw-barber": "/fsw.png",
-  "virtuafab": "/virtuafab.png",
-  "gameverser": "/capa_gameverser.png",
+  virtuafab: "/virtuafab.png",
+  gameverser: "/capa_gameverser.png",
   "pokedex-mobile": "/capa_pokedex_mobile.png",
   "chat-websocket": "/chat_websocket.png",
   "to-do-list": "/todolist.png",
@@ -59,7 +58,8 @@ export function ProjectsScene({ projects = [] }: ProjectsSceneProps) {
   const filteredProjects = projects.filter((p) => {
     if (filter === "ALL") return true;
     const type = p.project_type?.toUpperCase();
-    if (filter === "GAMES") return type === "GAMES" || type === "OTHER" || type === "3D" || type === "GAME";
+    if (filter === "GAMES")
+      return type === "GAMES" || type === "OTHER" || type === "3D" || type === "GAME";
     return type === filter;
   });
 
@@ -71,42 +71,42 @@ export function ProjectsScene({ projects = [] }: ProjectsSceneProps) {
   );
 
   return (
-    <section 
-      id="scene-projects" 
+    <section
+      id="scene-projects"
       ref={ref}
       className="relative min-h-screen px-3 sm:px-6 md:px-12 py-12 sm:py-24"
     >
       <div className="w-full max-w-6xl mx-auto space-y-8 sm:space-y-10">
-        
         {/* ── Scene Header ── */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-4 border-b border-[#F59879]/20">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-4 border-b border-[var(--border)]">
           <div>
             <div className="flex items-center gap-3 mb-2">
-              <span className="font-mono text-xs text-[#F59879] font-bold px-2.5 py-0.5 rounded-full bg-[#4A1739]/80 border border-[#F59879]/40">
+              <span className="font-mono text-xs text-[var(--accent)] font-bold px-2.5 py-0.5 rounded-full bg-[var(--accent-soft)] border border-[var(--border)]">
                 03
               </span>
-              <span className="font-mono text-xs text-[#F9E6C1]/75 uppercase tracking-widest font-semibold">
+              <span className="font-mono text-xs text-[var(--text-muted)] uppercase tracking-widest font-semibold">
                 Projetos & Estudos de Caso
               </span>
             </div>
-            <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-white tracking-tight">
+            <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[var(--text)] tracking-tight">
               Projetos em Destaque
             </h2>
-            <p className="text-xs sm:text-sm text-[#F9E6C1]/80 max-w-xl mt-1">
+            <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-xl mt-1">
               Aplicações web, mobile e sistemas completos desenvolvidos com foco em performance e regras de negócio reais.
             </p>
           </div>
 
           {/* Filter Pills */}
-          <div className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-[#22051F]/80 border border-[#F59879]/30 backdrop-blur-md self-start md:self-auto">
+          <div className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-[var(--shadow)] self-start md:self-auto">
             {categories.map((cat) => (
               <button
+                type="button"
                 key={cat.value}
                 onClick={() => setFilter(cat.value)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-mono font-medium transition-all duration-200 ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-mono font-medium transition-all duration-200 cursor-pointer ${
                   filter === cat.value
-                    ? "bg-[#F59879] text-[#22051F] font-bold shadow-md"
-                    : "text-[#F9E6C1]/70 hover:text-white hover:bg-[#4A1739]/50"
+                    ? "bg-[var(--accent-strong)] text-[var(--accent-contrast)] font-bold shadow-sm"
+                    : "text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)]"
                 }`}
               >
                 {cat.label}
@@ -115,7 +115,7 @@ export function ProjectsScene({ projects = [] }: ProjectsSceneProps) {
           </div>
         </div>
 
-        {/* ── Projects Grid as Scenic Portals / Framed Viewports ── */}
+        {/* ── Projects Grid ── */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
           {featuredShowcase.map((project, index) => {
             const imageSrc =
@@ -126,7 +126,9 @@ export function ProjectsScene({ projects = [] }: ProjectsSceneProps) {
             const stack = project.tech_stack
               ? Array.isArray(project.tech_stack)
                 ? project.tech_stack
-                : String(project.tech_stack).split(",").map((s: string) => s.trim())
+                : String(project.tech_stack)
+                    .split(",")
+                    .map((s: string) => s.trim())
               : [];
 
             return (
@@ -134,33 +136,34 @@ export function ProjectsScene({ projects = [] }: ProjectsSceneProps) {
                 key={project.id || project.slug}
                 initial={{ opacity: 0, y: 30 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="group relative rounded-[28px] sm:rounded-[36px] bg-gradient-to-b from-[#2A0625] to-[#1C031A] border border-[#F59879]/30 hover:border-[#F59879] transition-all duration-300 overflow-hidden shadow-[0_15px_40px_rgba(20,2,19,0.35)] flex flex-col justify-between"
+                transition={{ duration: 0.6, delay: index * 0.08 }}
+                className="group relative rounded-[28px] sm:rounded-[36px] border border-[var(--border)] hover:border-[var(--border-strong)] transition-all duration-300 overflow-hidden shadow-[var(--shadow)] hover:shadow-[var(--shadow-lg)] flex flex-col justify-between"
+                style={{ background: "var(--card-gradient-v)" }}
               >
-                {/* ── Viewport Header Bar ── */}
-                <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#F59879]/20 bg-[#22051F]/70">
+                {/* Viewport Header Bar */}
+                <div className="flex items-center justify-between px-5 py-3.5 border-b border-[var(--border)] bg-[var(--surface-2)]">
                   <div className="flex items-center gap-2">
                     {project.project_type?.toUpperCase() === "MOBILE" ? (
-                      <Smartphone className="w-3.5 h-3.5 text-[#F59879]" />
+                      <Smartphone className="w-3.5 h-3.5 text-[var(--accent)]" />
                     ) : project.project_type?.toUpperCase() === "BACKEND" ? (
-                      <Server className="w-3.5 h-3.5 text-[#F59879]" />
+                      <Server className="w-3.5 h-3.5 text-[var(--accent)]" />
                     ) : (
-                      <Globe className="w-3.5 h-3.5 text-[#F59879]" />
+                      <Globe className="w-3.5 h-3.5 text-[var(--accent)]" />
                     )}
-                    <span className="font-mono text-[11px] text-[#F9E6C1]/80 uppercase tracking-wider">
+                    <span className="font-mono text-[11px] text-[var(--text-muted)] uppercase tracking-wider font-semibold">
                       {project.project_type || "APP"}
                     </span>
                   </div>
 
                   {project.status && (
-                    <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-[#4A1739] text-[#F59879] border border-[#F59879]/30">
+                    <span className="font-mono text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[var(--status-bg)] text-[var(--status-text)] border border-[var(--status-border)] font-semibold">
                       {project.status.replace(/_/g, " ")}
                     </span>
                   )}
                 </div>
 
-                {/* ── Illustrated Visual Window / Image ── */}
-                <div className="relative aspect-[16/10] w-full bg-[#32072C] overflow-hidden">
+                {/* Visual Window / Image */}
+                <div className="relative aspect-[16/10] w-full bg-[var(--surface-2)] overflow-hidden">
                   {imageSrc ? (
                     <Image
                       src={imageSrc}
@@ -169,41 +172,44 @@ export function ProjectsScene({ projects = [] }: ProjectsSceneProps) {
                       className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
                     />
                   ) : (
-                    /* Typographic Scenic Graphic fallback */
-                    <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#4A1739] via-[#350A30] to-[#22051F]">
-                      <FolderGit2 className="w-12 h-12 text-[#F59879]/60 mb-2" />
-                      <span className="font-display font-bold text-2xl text-white uppercase tracking-tight">
+                    <div
+                      className="w-full h-full flex flex-col items-center justify-center p-6 text-center"
+                      style={{ background: "var(--card-gradient)" }}
+                    >
+                      <FolderGit2 className="w-12 h-12 text-[var(--accent)] opacity-60 mb-2" />
+                      <span className="font-display font-bold text-2xl text-[var(--text)] uppercase tracking-tight">
                         {project.title}
                       </span>
-                      <span className="text-xs text-[#F9E6C1]/70 font-mono mt-1">
+                      <span className="text-xs text-[var(--text-muted)] font-mono mt-1">
                         Estudo de Caso & Arquitetura
                       </span>
                     </div>
                   )}
 
-                  {/* Gradient shadow overlay for smooth transition */}
-                  <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#1C031A] to-transparent pointer-events-none" />
+                  <div
+                    className="absolute inset-x-0 bottom-0 h-14 pointer-events-none"
+                    style={{ background: "var(--image-fade)" }}
+                  />
                 </div>
 
-                {/* ── Content & Tech Badges ── */}
+                {/* Content & Tech Badges */}
                 <div className="p-6 sm:p-7 space-y-4 flex-1 flex flex-col justify-between">
                   <div className="space-y-2">
-                    <h3 className="font-display font-bold text-xl sm:text-2xl text-white group-hover:text-[#F9E6C1] transition-colors">
+                    <h3 className="font-display font-bold text-xl sm:text-2xl text-[var(--text)] transition-colors">
                       {project.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#F9E6C1]/80 line-clamp-2 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[var(--text-muted)] line-clamp-2 leading-relaxed">
                       {project.short_description ||
                         "Aplicação desenvolvida com foco em arquitetura escalável e experiência do usuário."}
                     </p>
                   </div>
 
-                  {/* Tech stack badges */}
                   {stack.length > 0 && (
                     <div className="flex flex-wrap gap-1.5 pt-1">
                       {stack.slice(0, 5).map((tech: string) => (
                         <span
                           key={tech}
-                          className="font-mono text-[10px] px-2.5 py-1 rounded-lg bg-[#22051F]/90 text-[#F9E6C1]/90 border border-[#F59879]/20"
+                          className="font-mono text-[10px] px-2.5 py-1 rounded-lg bg-[var(--surface-2)] text-[var(--text)] border border-[var(--border)]"
                         >
                           {tech}
                         </span>
@@ -211,11 +217,10 @@ export function ProjectsScene({ projects = [] }: ProjectsSceneProps) {
                     </div>
                   )}
 
-                  {/* Action Links */}
-                  <div className="flex items-center justify-between pt-4 border-t border-[#F59879]/20">
+                  <div className="flex items-center justify-between pt-4 border-t border-[var(--border)]">
                     <Link
                       href={`/projects/${project.slug}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#F59879] hover:text-[#F9E6C1] transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[var(--accent)] hover:opacity-80 transition-opacity"
                     >
                       <span>Ver Estudo de Caso</span>
                       <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -228,7 +233,7 @@ export function ProjectsScene({ projects = [] }: ProjectsSceneProps) {
                           target="_blank"
                           rel="noreferrer"
                           aria-label={`Repositório do ${project.title}`}
-                          className="p-2 rounded-xl bg-[#22051F] hover:bg-[#4A1739] text-[#F9E6C1] border border-[#F59879]/20 transition-colors"
+                          className="p-2 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-hover)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--border-strong)] transition-colors"
                         >
                           <Github className="w-3.5 h-3.5" />
                         </a>
@@ -239,7 +244,7 @@ export function ProjectsScene({ projects = [] }: ProjectsSceneProps) {
                           target="_blank"
                           rel="noreferrer"
                           aria-label={`Acessar demo de ${project.title}`}
-                          className="p-2 rounded-xl bg-[#22051F] hover:bg-[#4A1739] text-[#F9E6C1] border border-[#F59879]/20 transition-colors"
+                          className="p-2 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-hover)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--border-strong)] transition-colors"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
                         </a>
@@ -252,18 +257,16 @@ export function ProjectsScene({ projects = [] }: ProjectsSceneProps) {
           })}
         </div>
 
-        {/* ── Studies & Other Projects (Separated from main showcase) ── */}
+        {/* ── Studies & Other Projects ── */}
         {studyProjects.length > 0 && (
-          <div className="pt-8 border-t border-[#F59879]/15 space-y-5">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-              <div>
-                <p className="font-mono text-[11px] text-[#F59879]/80 uppercase tracking-widest font-semibold">
-                  Estudos & Outros
-                </p>
-                <p className="text-xs text-[#F9E6C1]/65 mt-0.5">
-                  Projetos acadêmicos e experimentos de aprendizado mantidos para registro de evolução.
-                </p>
-              </div>
+          <div className="pt-8 border-t border-[var(--border)] space-y-5">
+            <div>
+              <p className="font-mono text-xs text-[var(--accent)] uppercase tracking-widest font-semibold">
+                Estudos & Outros
+              </p>
+              <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                Projetos acadêmicos e experimentos de aprendizado mantidos para registro de evolução.
+              </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -276,25 +279,27 @@ export function ProjectsScene({ projects = [] }: ProjectsSceneProps) {
                 const stack = project.tech_stack
                   ? Array.isArray(project.tech_stack)
                     ? project.tech_stack
-                    : String(project.tech_stack).split(",").map((s: string) => s.trim())
+                    : String(project.tech_stack)
+                        .split(",")
+                        .map((s: string) => s.trim())
                   : [];
 
                 return (
                   <article
                     key={project.id || project.slug}
-                    className="group flex flex-col sm:flex-row items-stretch rounded-2xl bg-[#22051F]/65 border border-[#F59879]/20 hover:border-[#F59879]/50 overflow-hidden transition-colors"
+                    className="group flex flex-col sm:flex-row items-stretch rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--border-strong)] shadow-[var(--shadow)] overflow-hidden transition-colors"
                   >
-                    <div className="relative w-full sm:w-36 h-32 sm:h-auto shrink-0 bg-[#32072C]">
+                    <div className="relative w-full sm:w-36 h-32 sm:h-auto shrink-0 bg-[var(--surface-2)]">
                       {imageSrc ? (
                         <Image
                           src={imageSrc}
                           alt={project.title}
                           fill
-                          className="object-cover object-top opacity-90 group-hover:opacity-100 transition-opacity"
+                          className="object-cover object-top opacity-95 group-hover:opacity-100 transition-opacity"
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center">
-                          <FolderGit2 className="w-7 h-7 text-[#F59879]/50" />
+                          <FolderGit2 className="w-7 h-7 text-[var(--accent)] opacity-60" />
                         </div>
                       )}
                     </div>
@@ -302,14 +307,14 @@ export function ProjectsScene({ projects = [] }: ProjectsSceneProps) {
                     <div className="p-4 flex-1 flex flex-col justify-between gap-2">
                       <div>
                         <div className="flex items-center justify-between gap-2">
-                          <h3 className="font-display font-semibold text-base text-white group-hover:text-[#F9E6C1] transition-colors">
+                          <h3 className="font-display font-semibold text-base text-[var(--text)]">
                             {project.title}
                           </h3>
-                          <span className="font-mono text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#4A1739]/70 text-[#F9E6C1]/70">
+                          <span className="font-mono text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--text-muted)] border border-[var(--border)]">
                             Estudo
                           </span>
                         </div>
-                        <p className="text-xs text-[#F9E6C1]/70 line-clamp-2 mt-1">
+                        <p className="text-xs text-[var(--text-muted)] line-clamp-2 mt-1">
                           {project.short_description}
                         </p>
                       </div>
@@ -319,7 +324,7 @@ export function ProjectsScene({ projects = [] }: ProjectsSceneProps) {
                           {stack.slice(0, 3).map((tech: string) => (
                             <span
                               key={tech}
-                              className="font-mono text-[9px] px-2 py-0.5 rounded bg-[#1C031A] text-[#F9E6C1]/75 border border-[#F59879]/15"
+                              className="font-mono text-[9px] px-2 py-0.5 rounded bg-[var(--surface-2)] text-[var(--text)] border border-[var(--border)]"
                             >
                               {tech}
                             </span>
@@ -333,7 +338,7 @@ export function ProjectsScene({ projects = [] }: ProjectsSceneProps) {
                               target="_blank"
                               rel="noreferrer"
                               aria-label={`Repositório do ${project.title}`}
-                              className="p-1.5 rounded-lg bg-[#1C031A] hover:bg-[#4A1739] text-[#F9E6C1]/80 border border-[#F59879]/15 transition-colors"
+                              className="p-1.5 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-hover)] text-[var(--text)] border border-[var(--border)] transition-colors"
                             >
                               <Github className="w-3 h-3" />
                             </a>
@@ -344,7 +349,7 @@ export function ProjectsScene({ projects = [] }: ProjectsSceneProps) {
                               target="_blank"
                               rel="noreferrer"
                               aria-label={`Acessar demo de ${project.title}`}
-                              className="p-1.5 rounded-lg bg-[#1C031A] hover:bg-[#4A1739] text-[#F9E6C1]/80 border border-[#F59879]/15 transition-colors"
+                              className="p-1.5 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-hover)] text-[var(--text)] border border-[var(--border)] transition-colors"
                             >
                               <ExternalLink className="w-3 h-3" />
                             </a>
@@ -352,7 +357,7 @@ export function ProjectsScene({ projects = [] }: ProjectsSceneProps) {
                           <Link
                             href={`/projects/${project.slug}`}
                             aria-label={`Ver detalhes de ${project.title}`}
-                            className="p-1.5 rounded-lg bg-[#1C031A] hover:bg-[#4A1739] text-[#F59879] border border-[#F59879]/20 transition-colors"
+                            className="p-1.5 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-hover)] text-[var(--accent)] border border-[var(--border)] transition-colors"
                           >
                             <ArrowUpRight className="w-3 h-3" />
                           </Link>
@@ -365,7 +370,6 @@ export function ProjectsScene({ projects = [] }: ProjectsSceneProps) {
             </div>
           </div>
         )}
-
       </div>
     </section>
   );

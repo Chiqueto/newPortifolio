@@ -47,7 +47,7 @@ export function Landscape({ children, className = "" }: LandscapeProps) {
       </div>
 
       {/* ── Desktop Framed Poster vs Mobile Full-Bleed Immersive View ── */}
-      <div className="relative w-full min-h-[100dvh] sm:min-h-[600px] sm:aspect-[16/10] md:aspect-[16/9] max-h-[860px] rounded-none sm:rounded-[40px] md:rounded-[48px] overflow-hidden shadow-none sm:shadow-[0_30px_90px_rgba(34,5,31,0.25)] border-0 sm:border sm:border-[#F59879]/30 transform-gpu">
+      <div className="relative w-full min-h-[100dvh] sm:min-h-[600px] sm:aspect-[16/10] md:aspect-[16/9] max-h-[860px] rounded-none sm:rounded-[40px] md:rounded-[48px] overflow-hidden shadow-none sm:shadow-[var(--hero-shadow)] border-0 sm:border sm:border-[var(--hero-border)] transform-gpu">
         {/* Layer 1: Sky & Sun */}
         <SkyLayer />
 

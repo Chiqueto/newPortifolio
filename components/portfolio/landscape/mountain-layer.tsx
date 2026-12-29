@@ -13,7 +13,7 @@ export function MountainLayer({ smoothMouseX }: MountainLayerProps) {
 
   return (
     <motion.div
-      className="absolute inset-0 pointer-events-none overflow-hidden rounded-[inherit] will-change-transform"
+      className="absolute -inset-x-8 inset-y-0 pointer-events-none overflow-hidden will-change-transform"
       style={shouldReduceMotion || !smoothMouseX ? undefined : { x }}
     >
       <svg

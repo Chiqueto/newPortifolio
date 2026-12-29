@@ -19,7 +19,7 @@ export function ForestLayer({ smoothMouseX }: ForestLayerProps) {
     <>
       {/* ── 1. Distant Forest Ridge / Tree Canopy (Terracotta Wine) ── */}
       <motion.div
-        className="absolute inset-x-0 bottom-0 pointer-events-none h-[48%] overflow-hidden rounded-[inherit] will-change-transform"
+        className="absolute -inset-x-8 bottom-0 pointer-events-none h-[48%] overflow-hidden will-change-transform"
         style={shouldReduceMotion || !smoothMouseX ? undefined : { x: xDist }}
       >
         <svg
@@ -43,7 +43,7 @@ export function ForestLayer({ smoothMouseX }: ForestLayerProps) {
 
       {/* ── 2. Midground Forest (Rich Wine #4A1739) ── */}
       <motion.div
-        className="absolute inset-x-0 bottom-0 pointer-events-none h-[42%] overflow-hidden rounded-[inherit] will-change-transform"
+        className="absolute -inset-x-8 bottom-0 pointer-events-none h-[42%] overflow-hidden will-change-transform"
         style={shouldReduceMotion || !smoothMouseX ? undefined : { x: xMid }}
       >
         <svg
@@ -67,7 +67,7 @@ export function ForestLayer({ smoothMouseX }: ForestLayerProps) {
 
       {/* ── 3. Foreground Dense Forest (Deep Obsidian Wine #22051F) ── */}
       <motion.div
-        className="absolute inset-x-0 bottom-0 pointer-events-none h-[34%] overflow-hidden rounded-[inherit] will-change-transform"
+        className="absolute -inset-x-8 bottom-0 pointer-events-none h-[34%] overflow-hidden will-change-transform"
         style={shouldReduceMotion || !smoothMouseX ? undefined : { x: xFore }}
       >
         <svg

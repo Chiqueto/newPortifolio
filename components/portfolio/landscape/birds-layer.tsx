@@ -15,9 +15,9 @@ export function BirdsLayer({ smoothMouseX }: BirdsLayerProps) {
 
   return (
     <>
-      {/* ── 1. The Iconic Large Soaring Bird (Escapes Top Right Frame Edge on sm+) ── */}
+      {/* ── 1. Decorative Soaring Bird (Positioned above frame edge, clear of top-right controls) ── */}
       <motion.div
-        className="hidden sm:block absolute -top-12 -right-6 sm:-top-16 sm:-right-8 md:-top-20 md:-right-12 z-40 pointer-events-none w-[130px] sm:w-[170px] md:w-[210px] will-change-transform"
+        className="hidden sm:block absolute -top-10 right-24 sm:-top-12 sm:right-36 md:-top-14 md:right-48 z-10 pointer-events-none w-[70px] sm:w-[88px] md:w-[104px] will-change-transform"
         style={shouldReduceMotion || !smoothMouseX ? undefined : { x: xHawk }}
         animate={
           shouldReduceMotion
@@ -47,9 +47,9 @@ export function BirdsLayer({ smoothMouseX }: BirdsLayerProps) {
         </svg>
       </motion.div>
 
-      {/* ── 2. Soaring Bird Across Sun / Midground ── */}
+      {/* ── 2. Small Soaring Bird in Open Sky (Clear of SOFTWARE DEVELOPER title) ── */}
       <motion.div
-        className="absolute top-[34%] right-[22%] sm:right-[24%] z-20 pointer-events-none w-[64px] sm:w-[90px]"
+        className="absolute top-[16%] right-[8%] sm:top-[18%] sm:right-[7%] z-10 pointer-events-none w-[44px] sm:w-[62px] opacity-80"
         animate={
           shouldReduceMotion
             ? { opacity: 1 }

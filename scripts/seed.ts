@@ -24,8 +24,8 @@ const seed = async () => {
   // 1. Profile
   const profile = {
     name: "Luís Felipe Mozer Chiqueto",
-    headline: "Web | Mobile Developer",
-    bio: "Estudante de Engenharia de Software na UNIFACEF - Franca, com formação técnica em Desenvolvimento de Sistemas e experiência prática em desenvolvimento full stack. Atualmente, atuo como Jovem Aprendiz na Usina Alta Mogiana, onde contribuo para o desenvolvimento de sistemas, além de ter iniciado minha trajetória como estagiário na ACEDATA em São Joaquim da Barra.\n\nMinha paixão pela tecnologia vai além da teoria. Ao longo da minha jornada, tive a oportunidade de desenvolver projetos de forma prática, incluindo o Classline, uma aplicação voltada para o gerenciamento de instituições de ensino, onde me aprofundei em backend com Java Spring Boot. Além disso, realizei trabalhos freelance, criando páginas e sistemas, assim aprimorando minhas habilidades de Full Stack.",
+    headline: "Full Stack Developer · Web & Mobile",
+    bio: "Formado em Engenharia de Software pela UNIFACEF (dez/2026), com formação técnica em Desenvolvimento de Sistemas pelo SENAI (2025) e ETEC (2022). Atualmente atuo como Auxiliar de Desenvolvimento de Sistemas Jr. na Usina Alta Mogiana (desde jan/2026), após minha etapa como Jovem Aprendiz (2024–2025), trabalhando com sistemas em produção, banco Oracle (PL/SQL) e aplicações corporativas em Angular.\n\nMeu foco é construir aplicações web e mobile completas ponta a ponta — unindo APIs REST em Java (Spring Boot) e Node.js (TypeScript) a interfaces modernas com React e Next.js, além de projetos SaaS em produção como o Marca-lá e plataformas como o Trainvy.",
     email: "lfchiqueto@gmail.com",
     phone: "+55 (16) 99968-6044",
     location: "São Joaquim da Barra, SP",
@@ -43,9 +43,9 @@ const seed = async () => {
 
   // 2. Education
   const educations = [
-    { institution: "ETEC - Pedro Badran", course: "Formação Técnica em Desenvolvimento de Sistemas", start_date: "2021-01-01", end_date: "2022-12-31", sort_order: 1 },
-    { institution: "UNIFACEF - Franca", course: "Engenharia de Software", degree: "Bacharelado", start_date: "2023-01-01", end_date: "2026-12-31", sort_order: 2 },
-    { institution: "SENAI - Franca", course: "Formação Técnica em Desenvolvimento de Sistemas", start_date: "2024-01-01", end_date: "2025-12-31", sort_order: 3 }
+    { institution: "UNIFACEF - Franca", course: "Engenharia de Software", degree: "Bacharelado", start_date: "2023-01-01", end_date: "2026-12-31", current: false, sort_order: 1 },
+    { institution: "SENAI - Franca", course: "Formação Técnica em Desenvolvimento de Sistemas", degree: "Técnico", start_date: "2024-01-01", end_date: "2025-12-31", current: false, sort_order: 2 },
+    { institution: "ETEC - Pedro Badran", course: "Formação Técnica em Desenvolvimento de Sistemas", degree: "Técnico", start_date: "2021-01-01", end_date: "2022-12-31", current: false, sort_order: 3 }
   ];
 
   // Education idempotente: limpa e reinsere
@@ -56,8 +56,36 @@ const seed = async () => {
 
   // 3. Experiences
   const experiences = [
-    { company: "ACEDATA Software", role: "Programador Estagiário", start_date: "2023-03-01", end_date: "2023-12-31", description: "Como estagiário, fui responsável por desenvolver correções e melhorias no sistema ERP da empresa, tanto em ambientes Windows quanto Web. Para isso, aprendi a utilizar Genexus, a principal tecnologia empregada no desenvolvimento das soluções. Durante essa experiência, não apenas refinei minha lógica de programação, mas também adquiri habilidades essenciais de trabalho em equipe, aplicando a metodologia ágil SCRUM.", company_logo_url: "https://pamosyiiddwdjggdbkiq.supabase.co/storage/v1/object/public/portfolio/experiences/acedata.png", sort_order: 2 },
-    { company: "Usina Alta Mogiana", role: "Aprendiz de Desenvolvimento de Sistemas", start_date: "2024-01-01", current: true, description: "Como jovem aprendiz, participei do curso técnico de Desenvolvimento de Sistemas promovido pelo SENAI, além de ser integrado às atividades de T.I. na usina. Nessas atividades atuei no desenvolvimento de sistemas frontend corporativos com Angular, manutenção de sistemas embarcados, suporte à infraestrutura, automação industrial e inovação tecnológica. Essas experiências me permitiram expandir minha visão e aplicação prática em ambiente de missão crítica.", company_logo_url: "https://pamosyiiddwdjggdbkiq.supabase.co/storage/v1/object/public/portfolio/experiences/alta-mogiana.png", sort_order: 1 }
+    {
+      company: "Usina Alta Mogiana",
+      role: "Auxiliar de Desenvolvimento de Sistemas Jr.",
+      start_date: "2026-01-01",
+      end_date: null,
+      current: true,
+      description: "• Desenvolvimento e manutenção de sistemas corporativos em produção utilizados pelas áreas operacionais e administrativas.\n• Construção e otimização de consultas, procedures e regras de negócio em banco de dados Oracle (PL/SQL).\n• Desenvolvimento de telas e melhorias em aplicações web corporativas com Angular.\n• Apoio em integrações internas e evolução contínua de aplicações críticas da usina.",
+      company_logo_url: "https://pamosyiiddwdjggdbkiq.supabase.co/storage/v1/object/public/portfolio/experiences/alta-mogiana.png",
+      sort_order: 1
+    },
+    {
+      company: "Usina Alta Mogiana",
+      role: "Aprendiz de Desenvolvimento de Sistemas",
+      start_date: "2024-01-01",
+      end_date: "2025-12-31",
+      current: false,
+      description: "• Programa de aprendizagem integrado ao curso técnico de Desenvolvimento de Sistemas pelo SENAI.\n• Apoio no desenvolvimento e manutenção de sistemas internos, automação industrial e suporte à infraestrutura de T.I.\n• Contato prático com bancos de dados relacionais, sistemas embarcados e rotinas de engenharia de software em ambiente corporativo.",
+      company_logo_url: "https://pamosyiiddwdjggdbkiq.supabase.co/storage/v1/object/public/portfolio/experiences/alta-mogiana.png",
+      sort_order: 2
+    },
+    {
+      company: "ACEDATA Software",
+      role: "Programador Estagiário",
+      start_date: "2023-03-01",
+      end_date: "2023-12-31",
+      current: false,
+      description: "• Correções e melhorias no sistema ERP da empresa em ambientes Windows e Web utilizando GeneXus.\n• Desenvolvimento de lógica de negócio, depuração e trabalho em equipe aplicando metodologia ágil SCRUM.",
+      company_logo_url: "https://pamosyiiddwdjggdbkiq.supabase.co/storage/v1/object/public/portfolio/experiences/acedata.png",
+      sort_order: 3
+    }
   ];
   await supabase.from('experiences').delete().neq('id', '00000000-0000-0000-0000-000000000000');
   const { error: expError } = await supabase.from('experiences').insert(experiences);
@@ -66,42 +94,44 @@ const seed = async () => {
 
   // 4. Technologies
   const techs = [
-    { name: "React", category: "FRONTEND" },
-    { name: "Angular", category: "FRONTEND" },
-    { name: "Javascript", category: "FRONTEND" },
-    { name: "Typescript", category: "FRONTEND" },
-    { name: "Node.Js", category: "BACKEND" },
-    { name: "Express", category: "BACKEND" },
-    { name: "Next.js", category: "FRONTEND" },
-    { name: "TailwindCSS", category: "FRONTEND" },
-    { name: "MongoDB", category: "DATABASE" },
-    { name: "PostgreSQL", category: "DATABASE" },
-    { name: "Sql Server", category: "DATABASE" },
     { name: "Java", category: "BACKEND" },
     { name: "Spring Boot", category: "BACKEND" },
+    { name: "Node.Js", category: "BACKEND" },
+    { name: "Fastify", category: "BACKEND" },
+    { name: "Express", category: "BACKEND" },
+    { name: "Typescript", category: "FRONTEND" },
+    { name: "React", category: "FRONTEND" },
+    { name: "Next.js", category: "FRONTEND" },
+    { name: "Angular", category: "FRONTEND" },
+    { name: "Javascript", category: "FRONTEND" },
+    { name: "TailwindCSS", category: "FRONTEND" },
+    { name: "PostgreSQL", category: "DATABASE" },
+    { name: "Oracle", category: "DATABASE" },
+    { name: "Sql Server", category: "DATABASE" },
+    { name: "MongoDB", category: "DATABASE" },
+    { name: "Redis", category: "DATABASE" },
+    { name: "PLpgSQL", category: "DATABASE" },
     { name: "React Native", category: "MOBILE" },
-    { name: "Figma", category: "DESIGN" },
-    { name: "Git", category: "TOOLS" },
-    { name: "Github", category: "TOOLS" },
-    { name: "Postman", category: "TOOLS" },
-    { name: "Insomnia", category: "TOOLS" },
-    { name: "Swagger", category: "TOOLS" },
-    { name: "Python", category: "BACKEND" },
-    { name: "FastAPI", category: "BACKEND" },
-    { name: "Three.js", category: "FRONTEND" },
-    { name: "React Three Fiber", category: "FRONTEND" },
     { name: "Kotlin", category: "MOBILE" },
     { name: "WearOS", category: "MOBILE" },
     { name: "Docker", category: "TOOLS" },
-    { name: "WebSocket", category: "BACKEND" },
-    { name: "Redis", category: "DATABASE" },
+    { name: "Git", category: "TOOLS" },
+    { name: "Github", category: "TOOLS" },
+    { name: "Swagger", category: "TOOLS" },
+    { name: "Postman", category: "TOOLS" },
+    { name: "Insomnia", category: "TOOLS" },
     { name: "Cloudflare R2", category: "TOOLS" },
     { name: "Asaas", category: "TOOLS" },
-    { name: "Unity 3D", category: "TOOLS" },
+    { name: "Figma", category: "DESIGN" },
+    { name: "Three.js", category: "FRONTEND" },
+    { name: "React Three Fiber", category: "FRONTEND" },
+    { name: "WebSocket", category: "BACKEND" },
+    { name: "Python", category: "BACKEND" },
+    { name: "FastAPI", category: "BACKEND" },
     { name: "C#", category: "BACKEND" },
+    { name: "Unity 3D", category: "TOOLS" },
     { name: "OpenCV", category: "TOOLS" },
-    { name: "YOLO", category: "TOOLS" },
-    { name: "PLpgSQL", category: "DATABASE" }
+    { name: "YOLO", category: "TOOLS" }
   ].map((t, i) => ({ ...t, slug: slugify(t.name), sort_order: i }));
 
   const { error: techError } = await supabase.from('technologies').upsert(techs, { onConflict: 'slug' });
@@ -133,10 +163,10 @@ const seed = async () => {
       techs: ["Java", "Spring Boot", "Next.js", "Typescript", "TailwindCSS", "PostgreSQL", "Docker", "Cloudflare R2", "Asaas"]
     },
     {
-      title: "Trainvy (FIT.AI)",
+      title: "Trainvy",
       slug: "trainvy",
-      short_description: "Plataforma de inteligência artificial para prescrição, periodização e validação de treinos físicos com arquitetura RAG e modelos estruturados.",
-      description: "O Trainvy é uma solução completa de ponta a ponta voltada para profissionais de educação física e praticantes avançados. O sistema integra inteligência artificial utilizando Retrieval-Augmented Generation (RAG) sobre literatura científica e diretrizes cinesiológicas em PDF para gerar e estruturar prescrições de treinos altamente individualizadas. Desenvolvido com frontend e APIs em Next.js / TypeScript, camada de dados reativa no Supabase com lógica em PLpgSQL e deploy contínuo na Vercel.",
+      short_description: "Plataforma completa de gestão de treinos com organização de fichas, registro de séries e cargas, acompanhamento de evolução e visualização 3D de exercícios.",
+      description: "O Trainvy é uma solução completa de gestão de treinos voltada para praticantes de musculação e profissionais de educação física. A plataforma permite montar e organizar fichas de treino, registrar séries, cargas e repetições, acompanhar a evolução de desempenho e explorar exercícios em visualização 3D interativa com foco nos grupos musculares trabalhados. Desenvolvido com frontend e APIs em Next.js / TypeScript, TailwindCSS, banco de dados PostgreSQL com lógica em PLpgSQL e deploy contínuo na Vercel.",
       status: "PRODUCTION",
       project_type: "WEB",
       featured: true,

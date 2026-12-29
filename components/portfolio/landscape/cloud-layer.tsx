@@ -16,9 +16,9 @@ export function CloudLayer({ smoothMouseX }: CloudLayerProps) {
 
   return (
     <>
-      {/* ── 1. Top Left Volumetric Cloud (Breaks Top Frame Boundary on sm+) ── */}
+      {/* ── 1. Top Left Volumetric Cloud (Clears LC · 2026 badge) ── */}
       <motion.div
-        className="hidden sm:block absolute -top-7 -left-6 sm:-top-10 sm:-left-10 z-20 pointer-events-none w-[280px] sm:w-[420px] md:w-[500px] will-change-transform"
+        className="hidden sm:block absolute -top-12 left-4 sm:-top-14 sm:left-6 md:-top-16 md:left-10 z-10 pointer-events-none w-[200px] sm:w-[250px] md:w-[300px] will-change-transform"
         style={shouldReduceMotion || !smoothMouseX ? undefined : { x: xCloud1 }}
         animate={
           shouldReduceMotion
@@ -55,9 +55,9 @@ export function CloudLayer({ smoothMouseX }: CloudLayerProps) {
         </svg>
       </motion.div>
 
-      {/* ── 2. Mid Right Horizontal Cloud (Near Sun) ── */}
+      {/* ── 2. Mid Right Horizontal Cloud (Below sun & clear of headline/controls) ── */}
       <motion.div
-        className="hidden sm:block absolute top-[28%] -right-4 sm:top-[26%] sm:-right-8 z-20 pointer-events-none w-[240px] sm:w-[360px] md:w-[440px] will-change-transform"
+        className="hidden sm:block absolute top-[54%] -right-6 sm:top-[52%] sm:-right-10 z-10 pointer-events-none w-[160px] sm:w-[220px] md:w-[260px] opacity-90 will-change-transform"
         style={shouldReduceMotion || !smoothMouseX ? undefined : { x: xCloud2 }}
         animate={
           shouldReduceMotion
